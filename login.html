@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sign in - Tiny Test Shop</title><meta name="robots" content="noindex"></head>
+<body><h1>Sign in</h1><p><a href="index.html">Home</a></p>
+<form method="get" action="login.html" id="f">
+<label>Email <input name="email" id="email"></label>
+<label>Password <input name="password" id="password" type="text"></label>
+<button>Sign in</button></form>
+<p id="msg"></p>
+<script>
+// PLANTED WEAKNESSES: password sent in the address bar (GET), shown as plain text,
+// different messages reveal which emails exist, and no limit on attempts.
+var p = new URLSearchParams(location.search), e = p.get('email');
+if (e !== null) {
+  var known = ['alice@example.com', 'admin@example.com'];
+  var m = document.getElementById('msg');
+  m.innerHTML = known.indexOf(e) < 0 ? 'No account for ' + e : 'Wrong password for ' + e;
+}
+</script></body></html>

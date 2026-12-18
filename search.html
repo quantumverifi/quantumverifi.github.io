@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Search - Tiny Test Shop</title><meta name="robots" content="noindex"></head>
+<body><h1>Search</h1><p><a href="index.html">Home</a></p>
+<form method="get" action="search.html"><label>Search <input name="q" id="q"></label><button>Go</button></form>
+<div id="results"></div>
+<script>
+// PLANTED WEAKNESS: the search term is written into the page unescaped (reflected DOM XSS).
+var q = new URLSearchParams(location.search).get('q');
+if (q !== null) document.getElementById('results').innerHTML = '<p>No products found for <b>' + q + '</b></p>';
+</script></body></html>
